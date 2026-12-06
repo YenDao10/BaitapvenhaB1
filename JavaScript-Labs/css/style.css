@@ -1,0 +1,205 @@
+:root {
+  --ink: #a83268;
+  --ink-dark: #7b214b;
+  --pink: #ec5d98;
+  --pink-light: #fdeaf2;
+  --paper: #fff8fb;
+  --card: #fff;
+  --text: #4a2635;
+  --muted: #805a69;
+  --line: #efbdd1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.65 Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.25;
+  margin: 0 0 .5em;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--ink-dark); }
+a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header.hero {
+  background: linear-gradient(135deg, var(--ink-dark), var(--ink) 58%, var(--pink));
+  color: #fff;
+  padding: 3.25rem 0;
+}
+
+.hero .wrap {
+  display: flex;
+  gap: 2.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero img {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 30px rgba(93, 20, 55, .28);
+  object-fit: cover;
+  object-position: 50% 48%;
+  background: var(--pink-light);
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin-bottom: .15em;
+}
+
+.hero p { margin: .2em 0; color: #ffe8f1; }
+.hero a { color: #fff; font-weight: bold; }
+.hero dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .25rem 1rem;
+  margin: 1.25rem 0 0;
+}
+.hero dt { color: #ffd0e2; font-weight: bold; }
+.hero dd { margin: 0; }
+
+nav.top {
+  background: var(--ink-dark);
+  padding: .65rem 0;
+  border-bottom: 3px solid var(--pink);
+}
+
+nav.top ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+nav.top a {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  padding: .35em .75em;
+  border-radius: 999px;
+}
+
+nav.top a:hover { background: var(--pink); color: #fff; }
+
+section.block { padding: 2.5rem 0 .5rem; }
+section.block > .wrap > h2 {
+  border-bottom: 3px solid var(--pink);
+  padding-bottom: .35em;
+  color: var(--ink-dark);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--pink);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(168, 50, 104, .08);
+  display: flex;
+  flex-direction: column;
+}
+
+.group:nth-child(even) { border-top-color: var(--ink); }
+.group h3 { font-size: 1.1rem; color: var(--ink-dark); }
+.group p { margin: .2em 0 .8em; font-size: .95rem; }
+.group ul { margin: 0; padding-left: 1.1rem; }
+
+.btn {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff !important;
+  padding: .55em 1.1em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 999px;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.btn:hover { background: var(--pink); }
+
+.learned { columns: 2 18rem; column-gap: 2rem; }
+.learned p { break-inside: avoid; margin: 0 0 1rem; }
+
+.todo {
+  background: var(--card);
+  border: 2px dashed var(--pink);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+footer {
+  margin-top: 3rem;
+  background: var(--ink-dark);
+  color: #ffe8f1;
+  padding: 1.25rem 0;
+  font-size: .9rem;
+}
+
+table.ex { width: 100%; border-collapse: collapse; background: var(--card); }
+table.ex th, table.ex td {
+  border: 1px solid var(--line);
+  padding: .5rem .75rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.ex th {
+  background: var(--ink);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.tablewrap { overflow-x: auto; }
+.lab-meta {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .9rem;
+  color: var(--muted);
+  margin: .3em 0 .8em;
+}
+.bar {
+  height: .65rem;
+  background: var(--pink-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: .4rem 0 .8rem;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--ink), var(--pink));
+}
+td.done { text-align: center; width: 6rem; }
+table.ex input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--pink); }
+
+@media (max-width: 560px) {
+  header.hero { padding: 2rem 0; }
+  .hero .wrap { justify-content: center; text-align: center; }
+  .hero dl { text-align: left; }
+  nav.top ul { justify-content: center; }
+}
