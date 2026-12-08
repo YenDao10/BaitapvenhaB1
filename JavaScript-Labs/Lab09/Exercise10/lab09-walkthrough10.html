@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 9 - Event Delegation</title>
+  <link rel="stylesheet" href="../css/lab09.css">
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 42rem; margin: 0 auto; }
+    li { margin: .5rem 0; }
+    button { font: inherit; margin-left: .5rem; padding: .25rem .55rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Event Delegation</h1>
+  <p>One click listener on the list handles remove buttons, including buttons added later.</p>
+  <button id="addTask" type="button">Add task</button>
+  <ul id="taskList">
+    <li>Explore the DOM <button type="button" data-remove>Remove</button></li>
+    <li>Practice event handling <button type="button" data-remove>Remove</button></li>
+  </ul>
+  <p id="taskStatus" role="status" aria-live="polite"></p>
+  <p><a href="../index.html">Back to Lab 09 exercises</a></p>
+</main>
+<script>
+  "use strict";
+  var taskList = document.getElementById("taskList");
+  var taskStatus = document.getElementById("taskStatus");
+  var taskNumber = 2;
+
+  document.getElementById("addTask").addEventListener("click", function () {
+    taskNumber += 1;
+    var item = document.createElement("li");
+    item.appendChild(document.createTextNode("New task " + taskNumber + " "));
+    var removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.dataset.remove = "";
+    removeButton.textContent = "Remove";
+    item.appendChild(removeButton);
+    taskList.appendChild(item);
+    taskStatus.textContent = "Task added.";
+  });
+
+  taskList.addEventListener("click", function (event) {
+    var removeButton = event.target.closest("button[data-remove]");
+    if (!removeButton || !taskList.contains(removeButton)) return;
+    removeButton.closest("li").remove();
+    taskStatus.textContent = "Task removed.";
+  });
+</script>
+</body>
+</html>

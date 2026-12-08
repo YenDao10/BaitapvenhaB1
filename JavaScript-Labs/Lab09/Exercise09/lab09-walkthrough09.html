@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 9 - Adding Elements to the DOM</title>
+  <link rel="stylesheet" href="../css/lab09.css">
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 42rem; margin: 0 auto; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; }
+    input, button { font: inherit; padding: .55rem .75rem; }
+    input { flex: 1 1 15rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Adding Elements to the DOM</h1>
+  <p>Enter a note and add it to the page. The new list item is created with JavaScript.</p>
+  <form id="noteForm">
+    <label for="noteInput">New note</label>
+    <input id="noteInput" name="note" type="text" required maxlength="120">
+    <button type="submit">Add note</button>
+  </form>
+  <ul id="noteList" aria-live="polite"></ul>
+  <p><a href="../index.html">Back to Lab 09 exercises</a></p>
+</main>
+<script>
+  "use strict";
+  var noteForm = document.getElementById("noteForm");
+  var noteInput = document.getElementById("noteInput");
+  var noteList = document.getElementById("noteList");
+
+  noteForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var note = noteInput.value.trim();
+    if (!note) {
+      noteInput.value = "";
+      noteInput.reportValidity();
+      return;
+    }
+    var item = document.createElement("li");
+    item.textContent = note;
+    noteList.appendChild(item);
+    noteForm.reset();
+    noteInput.focus();
+  });
+</script>
+</body>
+</html>

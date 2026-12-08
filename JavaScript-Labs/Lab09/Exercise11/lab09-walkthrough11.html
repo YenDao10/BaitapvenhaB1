@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 9 - Form Validation</title>
+  <link rel="stylesheet" href="../css/lab09.css">
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 32rem; margin: 0 auto; }
+    form { display: grid; gap: .75rem; }
+    input, button { box-sizing: border-box; font: inherit; padding: .55rem .75rem; }
+    button { justify-self: start; }
+    #formMessage { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Form Validation and Feedback</h1>
+  <p>Complete each field. The browser checks required values, email format, and password length.</p>
+  <form id="registrationForm">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="password">Password (at least 8 characters)</label>
+    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+    <button type="submit">Register</button>
+  </form>
+  <p id="formMessage" role="status" aria-live="polite"></p>
+  <p><a href="../index.html">Back to Lab 09 exercises</a></p>
+</main>
+<script>
+  "use strict";
+  document.getElementById("registrationForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    document.getElementById("formMessage").textContent = "Registration complete. Welcome, " + name + "!";
+  });
+</script>
+</body>
+</html>

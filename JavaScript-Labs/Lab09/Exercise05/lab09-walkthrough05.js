@@ -1,12 +1,17 @@
 
-// this variable has global scope
-var boxClass = 'movingDiv';
+var boxClass = "movingDiv";
 
 function outputBox(num) {
-   var box = "<div class='" + boxClass + "' id='div" + num + "'>";
-   box += "This is div " + num;
-   box += "</div>";
-   return box;
+  var box = document.createElement("div");
+  box.className = boxClass;
+  box.id = "div" + num;
+  box.textContent = "This is div " + num;
+  return box;
 }
 
-/* your code goes here */
+window.addEventListener("load", function () {
+  var container = document.getElementById("boxContainer");
+  for (var number = 1; number <= 5; number += 1) {
+    container.appendChild(outputBox(number));
+  }
+});

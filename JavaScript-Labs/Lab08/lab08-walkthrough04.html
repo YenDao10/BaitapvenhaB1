@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 8.4 - Using noscript</title>
+  <style>body{font-family:Arial,sans-serif;padding:40px}.enabled{color:green;font-size:1.3rem;font-weight:bold}.disabled{color:#b42318;font-size:1.3rem;font-weight:bold}</style>
+</head>
+<body>
+<main>
+  <h1>Using the noscript Element</h1>
+  <p class="enabled" id="status"></p>
+  <noscript><p class="disabled">JavaScript is disabled. Enable it to use interactive features on this page.</p></noscript>
+  <p><a href="index.html">Back to Lab 08</a></p>
+</main>
+<script>
+  "use strict";
+  document.getElementById("status").textContent = "JavaScript is enabled.";
+</script>
+</body>
+</html>
